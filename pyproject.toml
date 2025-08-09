@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "instagrid2025"
+version = "0.1.0"
+description = "Instagram grid slicer and preview generator (3:4) with profile safe area."
+readme = "README.md"
+authors = [{ name = "instagrid2025" }]
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+dependencies = [
+  "Pillow>=10.0.0",
+  "click>=8.1.7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.4.0",
+  "mypy>=1.10.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/torturado/instagrid2025"
+Issues = "https://github.com/torturado/instagrid2025/issues"
+
+[project.scripts]
+instagrid2025 = "instagrid2025.cli:cli"
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+no_implicit_optional = true
